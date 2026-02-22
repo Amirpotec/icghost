@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بازی کارتی آنلاین</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"></script>
+</head>
+<body>
+    <div id="connection-panel">
+        <h1>بازی نبرد کارتی</h1>
+        <button id="create-room">ساخت اتاق</button>
+        <div id="room-id-display" style="display:none;">
+            <p>آیدی اتاق: <span id="room-id"></span></p>
+            <p>این آیدی رو برای دوستت بفرست.</p>
+        </div>
+        <div id="join-room">
+            <input type="text" id="join-id" placeholder="آیدی اتاق رو وارد کن">
+            <button id="join-button">ورود به اتاق</button>
+        </div>
+        <p id="connection-status">قطع شده</p>
+    </div>
+
+    <div id="game-panel" style="display:none;">
+        <div id="opponent">
+            <h2>حریف</h2>
+            <div class="hp-bar">
+                <div id="opp-hp-bar" class="hp-fill"></div>
+            </div>
+            <p id="opp-hp">جان: 100/100</p>
+            <p id="opp-shield">سپر: خاموش</p>
+        </div>
+
+        <div id="turn-indicator">نوبت تو</div>
+
+        <div id="player">
+            <h2>تو</h2>
+            <div class="hp-bar">
+                <div id="my-hp-bar" class="hp-fill"></div>
+            </div>
+            <p id="my-hp">جان: 100/100</p>
+            <p id="my-shield">سپر: خاموش</p>
+        </div>
+
+        <div id="hand">
+            <h3>دست تو</h3>
+            <div id="cards"></div>
+        </div>
+
+        <button id="end-turn" disabled>پایان نوبت</button>
+
+        <div id="game-log"></div>
+
+        <div id="win-lose-overlay" style="display:none;">
+            <h1 id="win-lose-message"></h1>
+            <button id="restart">بازی دوباره</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
